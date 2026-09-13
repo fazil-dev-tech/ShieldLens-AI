@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShieldLens AI Dashboard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Top Bar -->
+    <header class="header">
+      <div class="logo-group">
+        <div class="logo-shield">🛡️</div>
+        <div>
+          <h1 class="brand-title">ShieldLens AI</h1>
+          <span class="brand-subtitle">Real-Time Threat Inspector</span>
+        </div>
+      </div>
+      <div class="toggle-container">
+        <label class="switch" title="Toggle Real-Time Protection">
+          <input type="checkbox" id="protection-toggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <!-- Status Banner -->
+    <div class="status-banner active" id="status-banner">
+      <span class="status-dot"></span>
+      <span class="status-text" id="status-text">Real-Time Protection ACTIVE</span>
+    </div>
+
+    <!-- Live Telemetry Counters -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-num" id="stat-scanned">0</span>
+        <span class="stat-label">Scanned</span>
+      </div>
+      <div class="stat-card red">
+        <span class="stat-num" id="stat-threats">0</span>
+        <span class="stat-label">Threats</span>
+      </div>
+      <div class="stat-card green">
+        <span class="stat-num" id="stat-safe">0</span>
+        <span class="stat-label">Verified Safe</span>
+      </div>
+    </section>
+
+    <!-- VirusTotal Cloud Intel & Quota Card -->
+    <section class="vt-card">
+      <div class="vt-card-header">
+        <div class="vt-title-group">
+          <span class="vt-badge">VirusTotal API v3</span>
+          <span class="vt-status-pill" id="vt-status-pill">Offline Engine</span>
+        </div>
+        <span class="vt-quota-counter" id="vt-quota-text">0 / 500 Used</span>
+      </div>
+      <div class="vt-progress-bar">
+        <div class="vt-progress-fill" id="vt-progress-fill" style="width: 0%;"></div>
+      </div>
+      
+      <!-- Quick API Key Field if not saved -->
+      <div class="vt-key-form" id="vt-key-section">
+        <input type="password" id="vt-api-key-input" placeholder="Paste free VirusTotal API Key..." />
+        <button id="btn-save-key">Activate</button>
+      </div>
+    </section>
+
+    <!-- Active Tab Threats Feed -->
+    <section class="threats-section">
+      <div class="section-title-row">
+        <h3>Active Tab Threats</h3>
+        <span class="threats-count-badge" id="current-tab-count">0</span>
+      </div>
+      <div class="threats-list" id="threats-list">
+        <div class="empty-state" id="empty-threats">
+          <span class="empty-icon">✓</span>
+          <p>No threats detected on this page</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Actions -->
+    <footer class="footer">
+      <button class="action-btn secondary" id="btn-rescan">
+        <span>🔄</span> Rescan Page
+      </button>
+      <button class="action-btn primary" id="btn-options">
+        <span>⚙️</span> Settings
+      </button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

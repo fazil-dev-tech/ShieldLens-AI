@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShieldLens AI - Advanced Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="settings-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon">🛡️</span>
+        <div>
+          <h2>ShieldLens AI</h2>
+          <p>Security Configuration</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#section-virustotal" class="nav-item active">VirusTotal API</a>
+        <a href="#section-detection" class="nav-item">Detection & Sensitivity</a>
+        <a href="#section-domains" class="nav-item">Whitelist & Blacklist</a>
+        <a href="#section-about" class="nav-item">About & Documentation</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="content-header">
+        <h1>Extension Settings</h1>
+        <p>Configure threat intelligence feeds, scan sensitivity, and domain rules.</p>
+      </header>
+
+      <!-- Section: VirusTotal API -->
+      <section class="card" id="section-virustotal">
+        <div class="card-header">
+          <h3>VirusTotal Cloud Intelligence</h3>
+          <span class="badge blue">Free 500 scans/day</span>
+        </div>
+        <div class="card-body">
+          <p class="desc-text">
+            Connecting a free VirusTotal API key enables deep cloud analysis across <strong>70+ leading antivirus engines</strong> 
+            (Kaspersky, Bitdefender, Sophos, Microsoft Defender) whenever an unknown URL or APK link is detected in chats.
+          </p>
+          
+          <div class="form-group">
+            <label for="vt-key">VirusTotal API Key</label>
+            <div class="input-with-button">
+              <input type="password" id="vt-key" placeholder="Enter your 64-character VirusTotal API Key" />
+              <button class="btn primary" id="btn-test-key">Test Key</button>
+            </div>
+            <span class="input-help" id="key-status-msg">
+              Don't have an API key? You can get a free key by signing up at <a href="https://www.virustotal.com" target="_blank" rel="noopener">virustotal.com</a>.
+            </span>
+          </div>
+
+          <div class="quota-info-box">
+            <div class="quota-row">
+              <span>Daily Quota Status:</span>
+              <strong id="opt-quota-text">0 / 500 Used Today</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-bar" id="opt-quota-bar" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Detection & Sensitivity -->
+      <section class="card" id="section-detection">
+        <div class="card-header">
+          <h3>Detection Heuristics & Interception</h3>
+        </div>
+        <div class="card-body">
+          <div class="form-group">
+            <label>Scan Sensitivity Threshold</label>
+            <div class="radio-group">
+              <label class="radio-card">
+                <input type="radio" name="sensitivity" value="high">
+                <div class="radio-content">
+                  <strong>High (Aggressive)</strong>
+                  <p>Flags any suspicious TLD, shortened link, or mild urgency phrase.</p>
+                </div>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="sensitivity" value="balanced" checked>
+                <div class="radio-content">
+                  <strong>Balanced (Recommended)</strong>
+                  <p>Optimal balance: flags brand typosquatting, APK sideloads, and confirmed scam intents.</p>
+                </div>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="sensitivity" value="relaxed">
+                <div class="radio-content">
+                  <strong>Relaxed (Strict Only)</strong>
+                  <p>Alerts only on high-confidence confirmed threats (Score 80+).</p>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group toggle-group">
+            <label class="switch-label">
+              <input type="checkbox" id="toggle-highlight-safe" checked>
+              <span class="switch-custom"></span>
+              <div>
+                <strong>Highlight Safe Links in Green</strong>
+                <p>Adds subtle green checkmark badges to verified legitimate domains.</p>
+              </div>
+            </label>
+          </div>
+
+          <div class="form-group toggle-group">
+            <label class="switch-label">
+              <input type="checkbox" id="toggle-intercept-clicks" checked>
+              <span class="switch-custom"></span>
+              <div>
+                <strong>Active Click Interception Modal</strong>
+                <p>Stops accidental downloads of APKs or opening dangerous links by displaying a confirmation shield.</p>
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Whitelist & Blacklist -->
+      <section class="card" id="section-domains">
+        <div class="card-header">
+          <h3>Custom Whitelist & Blacklist</h3>
+        </div>
+        <div class="card-body">
+          <div class="two-col-grid">
+            <!-- Whitelist -->
+            <div class="list-editor">
+              <label><strong>Trusted Whitelist (Always Marked Green)</strong></label>
+              <div class="list-input-row">
+                <input type="text" id="whitelist-input" placeholder="e.g. mycompany.com" />
+                <button class="btn secondary" id="btn-add-whitelist">Add</button>
+              </div>
+              <ul class="tag-list" id="whitelist-tags"></ul>
+            </div>
+
+            <!-- Blacklist -->
+            <div class="list-editor">
+              <label><strong>Blocked Blacklist (Always Marked Red)</strong></label>
+              <div class="list-input-row">
+                <input type="text" id="blacklist-input" placeholder="e.g. bad-site.com" />
+                <button class="btn danger" id="btn-add-blacklist">Add</button>
+              </div>
+              <ul class="tag-list" id="blacklist-tags"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Save Bar -->
+      <div class="save-bar">
+        <button class="btn primary lg" id="btn-save-all">Save All Changes</button>
+        <span class="save-status" id="save-status-msg"></span>
+      </div>
+    </main>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

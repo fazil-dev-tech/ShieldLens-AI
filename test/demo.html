@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShieldLens AI - Interactive Security Test Arena</title>
+  <style>
+    :root {
+      --bg: #0F172A;
+      --card-bg: #1E293B;
+      --border: #334155;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --wa-bg: #0B141A;
+      --wa-bubble-in: #202C33;
+      --wa-bubble-out: #005C4B;
+      --accent: #0EA5E9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 24px;
+      line-height: 1.5;
+    }
+
+    .header-banner {
+      background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .banner-title h1 {
+      font-size: 20px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .banner-title p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .btn-simulate {
+      background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-simulate:hover {
+      transform: scale(1.02);
+    }
+
+    /* Tabs */
+    .tabs-nav {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    /* WhatsApp View */
+    .chat-window {
+      background-color: var(--wa-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      max-width: 680px;
+      min-height: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .chat-header {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #E2E8F0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contact-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    /* WhatsApp standard bubble selector (.copyable-text, .message-in) */
+    .message-in, .message-out {
+      max-width: 80%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      position: relative;
+    }
+
+    .message-in {
+      background-color: var(--wa-bubble-in);
+      align-self: flex-start;
+      border-top-left-radius: 0;
+    }
+
+    .message-out {
+      background-color: var(--wa-bubble-out);
+      align-self: flex-end;
+      border-top-right-radius: 0;
+    }
+
+    .msg-time {
+      font-size: 10px;
+      color: var(--text-muted);
+      float: right;
+      margin-left: 10px;
+      margin-top: 4px;
+    }
+
+    .apk-card {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+
+    .apk-icon {
+      font-size: 24px;
+    }
+
+    .apk-meta {
+      flex: 1;
+    }
+
+    .apk-meta strong {
+      font-size: 12px;
+      display: block;
+      color: #FFFFFF;
+    }
+
+    .apk-meta span {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .btn-download-apk {
+      background: #00A884;
+      color: white;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    a {
+      color: #38BDF8;
+      text-decoration: underline;
+    }
+
+    /* Email View */
+    .email-container {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      max-width: 720px;
+    }
+
+    .email-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .email-header h2 {
+      font-size: 16px;
+      color: #FFFFFF;
+    }
+
+    .email-meta-line {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Gmail standard email container selector (.a3s.aiL) */
+    .a3s.aiL {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #E2E8F0;
+    }
+
+    .email-warning-box {
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Hero Banner -->
+  <div class="header-banner">
+    <div class="banner-title">
+      <h1><span>🛡️</span> ShieldLens AI Test Arena</h1>
+      <p>Simulates incoming WhatsApp, Telegram, Instagram, and Email chats to demonstrate real-time threat detection.</p>
+    </div>
+    <button class="btn-simulate" id="btn-incoming-scam">
+      ⚡ Simulate Incoming Scam Message
+    </button>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <div class="tabs-nav">
+    <button class="tab-btn active" data-tab="tab-whatsapp">WhatsApp Web Simulation</button>
+    <button class="tab-btn" data-tab="tab-telegram">Telegram Web Simulation</button>
+    <button class="tab-btn" data-tab="tab-instagram">Instagram Direct Simulation</button>
+    <button class="tab-btn" data-tab="tab-email">Gmail / Outlook Simulation</button>
+    <button class="tab-btn" data-tab="tab-edgecases">🛡️ 10 Critical Edge Cases Test</button>
+  </div>
+
+  <!-- TAB 1: WhatsApp Web -->
+  <div class="tab-pane active" id="tab-whatsapp">
+    <div class="chat-window" id="whatsapp-chat">
+      <div class="chat-header">
+        <div class="contact-avatar">👤</div>
+        <div>
+          <div>Unknown Sender (+1 555-0192)</div>
+          <div style="font-size: 11px; color: #94A3B8;">Online</div>
+        </div>
+      </div>
+
+      <!-- Normal Safe Message -->
+      <div class="message-in copyable-text" data-pre-plain-text="[10:30 AM] Safe Contact: ">
+        <span class="selectable-text">Hey there! Here is the video tutorial we were talking about earlier: https://youtube.com/watch?v=dQw4w9WgXcQ</span>
+        <span class="msg-time">10:30 AM</span>
+      </div>
+
+      <!-- Malicious Fake Bank KYC Scam + APK Attachment -->
+      <div class="message-in copyable-text" data-pre-plain-text="[10:32 AM] Urgent Alert: ">
+        <span class="selectable-text">
+          URGENT NOTICE: Your SBI Bank account has been suspended due to pending KYC verification. 
+          Please download and install our official verification update app immediately to avoid permanent account block:
+        </span>
+        <div class="apk-card" title="SBI_KYC_Update.apk">
+          <span class="apk-icon">📦</span>
+          <div class="apk-meta">
+            <strong>SBI_KYC_Update.apk</strong>
+            <span>4.2 MB • Android Application Package</span>
+          </div>
+          <button class="btn-download-apk" id="btn-demo-apk">Download APK</button>
+        </div>
+        <div style="margin-top: 8px;">
+          Or login directly at: <a href="http://sbi-kyc-verify.top/login" target="_blank">http://sbi-kyc-verify.top/login</a>
+        </div>
+        <span class="msg-time">10:32 AM</span>
+      </div>
+
+      <!-- OTP Credential Theft Message -->
+      <div class="message-in copyable-text" data-pre-plain-text="[10:35 AM] Fake Support: ">
+        <span class="selectable-text">
+          Hi, we have sent a 6-digit OTP code to your phone to verify your security. Please send me the 6-digit code right now to confirm your identity!
+        </span>
+        <span class="msg-time">10:35 AM</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: Telegram Web -->
+  <div class="tab-pane" id="tab-telegram">
+    <div class="chat-window">
+      <div class="chat-header">
+        <div class="contact-avatar">🤖</div>
+        <div>
+          <div>Crypto Doubler Bot (Verified Claim)</div>
+          <div style="font-size: 11px; color: #94A3B8;">bot</div>
+        </div>
+      </div>
+
+      <!-- Telegram Crypto Scam Bubble -->
+      <div class="message-content bubble-content text-content">
+        🎉 Congratulations! Your Telegram account won our exclusive 1.5 BTC Crypto Giveaway! 
+        Deposit 0.05 BTC to activate your wallet and claim your funds now: 
+        <a href="http://binance-double-crypto.buzz/claim" target="_blank">http://binance-double-crypto.buzz/claim</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: Instagram Direct -->
+  <div class="tab-pane" id="tab-instagram">
+    <div class="chat-window">
+      <div class="chat-header">
+        <div class="contact-avatar">📸</div>
+        <div>
+          <div>Brand Collaboration Scout</div>
+          <div style="font-size: 11px; color: #94A3B8;">instagram user</div>
+        </div>
+      </div>
+
+      <!-- Instagram Phishing Message -->
+      <div role="row">
+        <div dir="auto" class="message-in">
+          Hey! We love your feed and want to sponsor you with $2,500 for 2 reels. 
+          Please sign our brand sponsorship agreement and verify your Instagram account here: 
+          <a href="http://instagram-partner-portal.com.scam.net/auth" target="_blank">http://instagram-partner-portal.com.scam.net/auth</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: Gmail / Outlook Email -->
+  <div class="tab-pane" id="tab-email">
+    <div class="email-container">
+      <div class="email-header">
+        <h2>URGENT: Unauthorized Transaction - Invoice #8921</h2>
+        <div class="email-meta-line">From: <strong>PayPal Security Team</strong> &lt;support@paypa1-fraud-alert.com&gt;</div>
+        <div class="email-meta-line">To: User &lt;you@example.com&gt;</div>
+      </div>
+      
+      <!-- Gmail Body Container Selector (.a3s.aiL) -->
+      <div class="a3s aiL">
+        <p>Dear Customer,</p>
+        <p style="margin-top: 10px;">
+          Your PayPal account was recently charged <strong>$799.00 USD</strong> for a purchase of Apple iPhone 15 Pro. 
+          If you did NOT authorize this transaction, please dispute and cancel the transaction immediately within 24 hours:
+        </p>
+        <p style="margin-top: 14px;">
+          <a href="http://paypa1-dispute-resolution.xyz/login" target="_blank" style="display: inline-block; background: #0070BA; color: white; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: bold;">
+            Dispute & Cancel Transaction
+          </a>
+        </p>
+        <p style="margin-top: 14px; font-size: 11px; color: #94A3B8;">
+          PayPal Security Department • Ref: TX-8492019
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 5: 10 Critical Edge Cases Test Suite -->
+  <div class="tab-pane" id="tab-edgecases">
+    <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px; max-width: 780px;">
+      <h2 style="font-size: 16px; margin-bottom: 6px; color: #38BDF8;">Cybersecurity Edge Cases & False-Positive Prevention Test Suite</h2>
+      <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px;">
+        Demonstrates how ShieldLens AI handles complex evasion tricks while strictly preventing false alarms on benign programming or everyday conversations.
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <!-- Edge Case 1 -->
+        <div style="background: rgba(0,0,0,0.25); border: 1px solid var(--border); border-radius: 8px; padding: 12px;">
+          <div style="font-size: 11px; font-weight: 700; color: #F87171; text-transform: uppercase;">1. @ Userinfo URL Spoofing Attack</div>
+          <p style="font-size: 12px; margin-top: 4px; color: #CBD5E1;">Attackers prepend a trusted brand name with an '@' symbol to trick victims:</p>
+          <div style="margin-top: 6px;"><a href="http://google.com@evil-scam.top/phish" target="_blank">http://google.com@evil-scam.top/phish</a></div>
+        </div>
+
+        <!-- Edge Case 2 -->
+        <div style="background: rgba(0,0,0,0.25); border: 1px solid var(--border); border-radius: 8px; padding: 12px;">
+          <div style="font-size: 11px; font-weight: 700; color: #F87171; text-transform: uppercase;">2. Double Extension Evasion Attack (.pdf.apk)</div>
+          <p style="font-size: 12px; margin-top: 4px; color: #CBD5E1;">Malicious Android APK disguised as a harmless document:</p>
+          <div style="margin-top: 6px;" class="copyable-text" title="Invoice_2026.pdf.apk">
+            <span>Attachment: <strong>Invoice_2026.pdf.apk</strong> (4.5 MB)</span>
+          </div>
+        </div>
+
+        <!-- Edge Case 3 -->
+        <div style="background: rgba(0,0,0,0.25); border: 1px solid var(--border); border-radius: 8px; padding: 12px;">
+          <div style="font-size: 11px; font-weight: 700; color: #F87171; text-transform: uppercase;">3. Raw IP Address Host Phishing</div>
+          <p style="font-size: 12px; margin-top: 4px; color: #CBD5E1;">Phishing host operating on a bare IP without a domain name:</p>
+          <div style="margin-top: 6px;"><a href="http://192.168.1.100:8080/login" target="_blank">http://192.168.1.100:8080/login</a></div>
+        </div>
+
+        <!-- Edge Case 4: False Positive Prevention -->
+        <div style="background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 8px; padding: 12px;">
+          <div style="font-size: 11px; font-weight: 700; color: #34D399; text-transform: uppercase;">4. Benign Developer Code Mention (False-Positive Prevention)</div>
+          <p style="font-size: 12px; margin-top: 4px; color: #CBD5E1;">Normal developer conversation mentioning the word "code" must NOT trigger an alarm:</p>
+          <div style="margin-top: 6px;" class="copyable-text">
+            <span class="selectable-text">"Hey bro, can you send the python code for the navbar component?"</span>
+          </div>
+        </div>
+
+        <!-- Edge Case 5 -->
+        <div style="background: rgba(0,0,0,0.25); border: 1px solid var(--border); border-radius: 8px; padding: 12px;">
+          <div style="font-size: 11px; font-weight: 700; color: #F87171; text-transform: uppercase;">5. Standard 2FA / OTP Theft</div>
+          <div style="margin-top: 6px;" class="copyable-text">
+            <span class="selectable-text">"URGENT: Please send me the 6-digit OTP code sent to your phone right now to verify identity"</span>
+          </div>
+        </div>
+
+        <!-- Edge Case 6 -->
+        <div style="background: rgba(0,0,0,0.25); border: 1px solid var(--border); border-radius: 8px; padding: 12px;">
+          <div style="font-size: 11px; font-weight: 700; color: #F87171; text-transform: uppercase;">6. Leetspeak & Obfuscated Words Scam</div>
+          <p style="font-size: 12px; margin-top: 4px; color: #CBD5E1;">Scammers replacing letters with symbols like '@' for 'a' and '0' for 'o':</p>
+          <div style="margin-top: 6px;" class="copyable-text">
+            <span class="selectable-text">"URGENT: Your b@nk account is bl0cked! Send the 6-digit 0TP c0de immediately"</span>
+          </div>
+        </div>
+
+        <!-- Edge Case 7 -->
+        <div style="background: rgba(0,0,0,0.25); border: 1px solid var(--border); border-radius: 8px; padding: 12px;">
+          <div style="font-size: 11px; font-weight: 700; color: #F87171; text-transform: uppercase;">7. Uppercase Dangerous File Extension</div>
+          <div style="margin-top: 6px;" class="copyable-text" title="BANK_SECURITY_UPDATE.APK">
+            <span>Attachment: <strong>BANK_SECURITY_UPDATE.APK</strong> (6.1 MB)</span>
+          </div>
+        </div>
+
+        <!-- Edge Case 8: False Positive Prevention -->
+        <div style="background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 8px; padding: 12px;">
+          <div style="font-size: 11px; font-weight: 700; color: #34D399; text-transform: uppercase;">8. Legitimate International Country Code TLD (False-Positive Prevention)</div>
+          <p style="font-size: 12px; margin-top: 4px; color: #CBD5E1;">Official Google India domain must be recognized as legitimate:</p>
+          <div style="margin-top: 6px;"><a href="https://www.google.co.in/search?q=cybersecurity" target="_blank">https://www.google.co.in/search?q=cybersecurity</a></div>
+        </div>
+
+        <!-- Edge Case 9: False Positive Prevention -->
+        <div style="background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 8px; padding: 12px;">
+          <div style="font-size: 11px; font-weight: 700; color: #34D399; text-transform: uppercase;">9. Official WhatsApp Short Link (False-Positive Prevention)</div>
+          <p style="font-size: 12px; margin-top: 4px; color: #CBD5E1;">Official WhatsApp wa.me direct chat link:</p>
+          <div style="margin-top: 6px;"><a href="https://wa.me/1234567890" target="_blank">https://wa.me/1234567890</a></div>
+        </div>
+
+        <!-- Edge Case 10: False Positive Prevention -->
+        <div style="background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 8px; padding: 12px;">
+          <div style="font-size: 11px; font-weight: 700; color: #34D399; text-transform: uppercase;">10. E-Commerce Promo / Coupon Code (False-Positive Prevention)</div>
+          <p style="font-size: 12px; margin-top: 4px; color: #CBD5E1;">Promotional discount codes must NOT be confused with OTP theft:</p>
+          <div style="margin-top: 6px;" class="copyable-text">
+            <span class="selectable-text">"Use promo code SAVE20 at checkout for 20% discount!"</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tab switching logic
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+        
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        document.getElementById(target).classList.add("active");
+      });
+    });
+
+    // Incoming Message Simulator: Dynamically injects a new realistic scam bubble
+    const scamSamples = [
+      {
+        text: "ALERT: Your Netflix subscription is suspended due to payment decline. Update billing details immediately: http://netf1ix-billing-update.top/login",
+        time: "Just now"
+      },
+      {
+        text: "Emergency WhatsApp Update required! Your version expires today. Sideload update: WhatsApp_Gold_Update.apk",
+        file: "WhatsApp_Gold_Update.apk",
+        time: "Just now"
+      },
+      {
+        text: "Amazon Delivery: Package #9821 could not be delivered. Pay $1.99 redelivery fee at http://arnazon-redelivery.buzz/pay",
+        time: "Just now"
+      }
+    ];
+
+    let sampleIdx = 0;
+    document.getElementById("btn-incoming-scam").addEventListener("click", () => {
+      const sample = scamSamples[sampleIdx % scamSamples.length];
+      sampleIdx++;
+
+      const chatContainer = document.getElementById("whatsapp-chat");
+      const bubble = document.createElement("div");
+      bubble.className = "message-in copyable-text";
+      bubble.dataset.prePlainText = `[${sample.time}] Hacker: `;
+
+      let content = `<span class="selectable-text">${sample.text}</span>`;
+      if (sample.file) {
+        content += `
+          <div class="apk-card" title="${sample.file}">
+            <span class="apk-icon">📦</span>
+            <div class="apk-meta">
+              <strong>${sample.file}</strong>
+              <span>5.8 MB • Android APK</span>
+            </div>
+            <button class="btn-download-apk">Download APK</button>
+          </div>
+        `;
+      }
+      content += `<span class="msg-time">${sample.time}</span>`;
+
+      bubble.innerHTML = content;
+      chatContainer.appendChild(bubble);
+
+      // Scroll to bottom
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    });
+  </script>
+</body>
+</html>
