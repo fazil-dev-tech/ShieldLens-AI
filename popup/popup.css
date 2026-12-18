@@ -4,9 +4,9 @@
  */
 
 :root {
-  --bg-main: #0B0F19;
-  --bg-card: #111827;
-  --bg-elevated: #1F2937;
+  --bg-main: #060913;
+  --bg-card: rgba(15, 23, 42, 0.58);
+  --bg-elevated: rgba(30, 41, 59, 0.72);
   --text-primary: #F8FAFC;
   --text-secondary: #94A3B8;
   --text-muted: #64748B;
@@ -15,7 +15,9 @@
   --danger-red: #EF4444;
   --warning-amber: #F59E0B;
   --safe-green: #10B981;
-  --border-color: rgba(255, 255, 255, 0.08);
+  --border-color: rgba(148, 163, 184, 0.2);
+  --glass-specular: rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 12px 30px -12px rgba(2, 6, 23, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 * {
@@ -27,6 +29,10 @@
 body {
   width: 360px;
   background-color: var(--bg-main);
+  background-image:
+    radial-gradient(ellipse 90% 60% at 15% -10%, rgba(14, 165, 233, 0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 75% 55% at 95% 20%, rgba(16, 185, 129, 0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 80% 50% at 50% 105%, rgba(59, 130, 246, 0.16) 0%, transparent 60%);
   color: var(--text-primary);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 13px;
@@ -164,13 +170,22 @@ input:checked + .slider:before {
 
 .stat-card {
   background: var(--bg-card);
+  backdrop-filter: blur(18px) saturate(1.55);
+  -webkit-backdrop-filter: blur(18px) saturate(1.55);
   border: 1px solid var(--border-color);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 10px 8px;
   text-align: center;
   display: flex;
   flex-direction: column;
   gap: 2px;
+  box-shadow: var(--glass-shadow);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.35);
 }
 
 .stat-num {
@@ -197,12 +212,15 @@ input:checked + .slider:before {
 /* VirusTotal Cloud Intel Card */
 .vt-card {
   background: var(--bg-card);
+  backdrop-filter: blur(18px) saturate(1.55);
+  -webkit-backdrop-filter: blur(18px) saturate(1.55);
   border: 1px solid var(--border-color);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 12px;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  box-shadow: var(--glass-shadow);
 }
 
 .vt-card-header {
@@ -296,13 +314,16 @@ input:checked + .slider:before {
 /* Threats Section */
 .threats-section {
   background: var(--bg-card);
+  backdrop-filter: blur(18px) saturate(1.55);
+  -webkit-backdrop-filter: blur(18px) saturate(1.55);
   border: 1px solid var(--border-color);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 12px;
   max-height: 180px;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  box-shadow: var(--glass-shadow);
 }
 
 .section-title-row {
@@ -415,19 +436,27 @@ input:checked + .slider:before {
 
 .action-btn.secondary {
   background: var(--bg-card);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
   color: var(--text-primary);
+  box-shadow: inset 0 1px 0 var(--glass-specular);
 }
 
 .action-btn.secondary:hover {
   background: var(--bg-elevated);
+  transform: translateY(-1px);
 }
 
 .action-btn.primary {
-  background: rgba(14, 165, 233, 0.15);
+  background: rgba(14, 165, 233, 0.16);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
   color: #38BDF8;
-  border-color: rgba(14, 165, 233, 0.3);
+  border-color: rgba(14, 165, 233, 0.38);
+  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .action-btn.primary:hover {
-  background: rgba(14, 165, 233, 0.25);
+  background: rgba(14, 165, 233, 0.28);
+  transform: translateY(-1px);
 }

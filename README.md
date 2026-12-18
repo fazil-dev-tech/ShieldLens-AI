@@ -1,5 +1,9 @@
 <div align="center">
 
+<img src="docs/assets/hero-banner.svg" alt="ShieldLens AI — Real-Time Chat, Email &amp; Web Threat Inspector" width="100%" />
+
+<br />
+
 # 🛡️ ShieldLens AI
 ### Real-Time Chat, Email & Web Threat Inspector
 

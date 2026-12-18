@@ -4,11 +4,13 @@
  */
 
 :root {
-  --bg-page: #0B0F19;
-  --bg-sidebar: #0F172A;
-  --bg-card: #111827;
-  --bg-input: #1E293B;
-  --border-color: rgba(255, 255, 255, 0.08);
+  --bg-page: #060913;
+  --bg-sidebar: rgba(15, 23, 42, 0.68);
+  --bg-card: rgba(17, 24, 39, 0.58);
+  --bg-input: rgba(30, 41, 59, 0.72);
+  --border-color: rgba(148, 163, 184, 0.2);
+  --glass-specular: rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 16px 36px -12px rgba(2, 6, 23, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   --text-primary: #F8FAFC;
   --text-secondary: #94A3B8;
   --accent-cyan: #0EA5E9;
@@ -25,6 +27,10 @@
 
 body {
   background-color: var(--bg-page);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(14, 165, 233, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 90% 90%, rgba(59, 130, 246, 0.14) 0%, transparent 60%);
+  background-attachment: fixed;
   color: var(--text-primary);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 14px;
@@ -40,7 +46,10 @@ body {
 .sidebar {
   width: 260px;
   background-color: var(--bg-sidebar);
+  backdrop-filter: blur(22px) saturate(1.55);
+  -webkit-backdrop-filter: blur(22px) saturate(1.55);
   border-right: 1px solid var(--border-color);
+  box-shadow: inset -1px 0 0 var(--glass-specular);
   padding: 24px 16px;
   display: flex;
   flex-direction: column;
@@ -122,9 +131,17 @@ body {
 /* Card */
 .card {
   background-color: var(--bg-card);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: 14px;
+  box-shadow: var(--glass-shadow);
   overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  border-color: rgba(14, 165, 233, 0.32);
 }
 
 .card-header {
